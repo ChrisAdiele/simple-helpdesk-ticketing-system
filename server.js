@@ -11,8 +11,21 @@ const pool = mysql.createPool({
     connectionLimit: 10
 });
 
-app.get('/', (req, res) => {
-    pool.query('SELECT * FROM test', (error, results) => {
+app.get('/all', (req, res) => {
+    pool.query('SELECT * FROM ticket', (error, results) => {
+        if (error) {
+            console.error(error);
+            res.send(error);
+            return;
+        }
+
+        res.send(results);
+    });
+});
+
+app.get('/ticket/:id', (req, res) => {
+    const id = req.params.id;
+    pool.query('SELECT * FROM ticket where id = ?', [id], (error, results) => {
         if (error) {
             console.error(error);
             res.send(error);
